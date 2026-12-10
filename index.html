@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Track your job, scholarship, internship, and fellowship applications."
+    />
+    <title>CareerTrack — Application Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="min.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="app-title">CareerTrack</h1>
+        <p class="app-description">
+          Keep track of your job, scholarship, internship, and fellowship
+          applications.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="dashboard" aria-labelledby="dashboard-heading">
+        <h2 id="dashboard-heading">Application dashboard</h2>
+
+        <div class="summary-cards">
+          <article class="summary-card">
+            <h3>Total opportunities</h3>
+            <p id="total-opportunities">0</p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Applied</h3>
+            <p id="applied-opportunities">0</p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Pending</h3>
+            <p id="pending-opportunities">0</p>
+          </article>
+
+          <article class="summary-card">
+            <h3>Upcoming deadlines</h3>
+            <p id="upcoming-deadlines">0</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="opportunity-form-section" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add an opportunity</h2>
+
+        <form id="opportunity-form">
+          <div class="form-field">
+            <label for="opportunity-title">Opportunity title</label>
+            <input type="text" id="opportunity-title" name="title" required />
+          </div>
+
+          <div class="form-field">
+            <label for="organisation">Organisation</label>
+            <input type="text" id="organisation" name="organisation" required />
+          </div>
+
+          <div class="form-field">
+            <label for="opportunity-type">Opportunity type</label>
+            <select id="opportunity-type" name="type" required>
+              <option value="">Select a type</option>
+              <option value="Job">Job</option>
+              <option value="Internship">Internship</option>
+              <option value="Scholarship">Scholarship</option>
+              <option value="Fellowship">Fellowship</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="application-deadline">Application deadline</label>
+            <input type="date" id="application-deadline" name="deadline" />
+          </div>
+
+          <div class="form-field">
+            <label for="application-url">Application URL</label>
+            <input
+              type="text"
+              inputmode="url"
+              id="application-url"
+              name="url"
+              placeholder="e.g. igeshotel.online"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="application-status">Status</label>
+            <select id="application-status" name="status" required>
+              <option value="Interested" selected>Interested</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Applied">Applied</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+
+          <div class="form-field notes-field">
+            <label for="opportunity-notes">Notes</label>
+            <textarea id="opportunity-notes" name="notes" rows="4"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              id="save-button"
+              class="button button-primary"
+            >
+              Save opportunity
+            </button>
+
+            <button
+              type="button"
+              id="cancel-edit-button"
+              class="button button-secondary"
+              hidden
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        class="opportunity-list-section"
+        aria-labelledby="opportunities-heading"
+      >
+        <h2 id="opportunities-heading">Your opportunities</h2>
+
+        <div class="opportunity-controls">
+          <div class="form-field">
+            <label for="opportunity-search">Search opportunities</label>
+            <input
+              type="search"
+              id="opportunity-search"
+              name="search"
+              placeholder="Search by title or organisation"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="type-filter">Filter by type</label>
+            <select id="type-filter" name="type-filter">
+              <option value="">All types</option>
+              <option value="Job">Job</option>
+              <option value="Internship">Internship</option>
+              <option value="Scholarship">Scholarship</option>
+              <option value="Fellowship">Fellowship</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="status-filter">Filter by status</label>
+            <select id="status-filter" name="status-filter">
+              <option value="">All statuses</option>
+              <option value="Interested">Interested</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Applied">Applied</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="empty-state" class="empty-state">
+          No opportunities yet. Add one using the form above.
+        </p>
+
+        <div class="table-wrapper">
+          <table id="opportunities-table">
+            <!-- <caption>
+              Saved opportunities and application details
+            </caption> -->
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Organisation</th>
+                <th scope="col">Type</th>
+                <th scope="col">Deadline</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="opportunities-table-body">
+              <!-- Opportunity rows will be added with JavaScript. -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
