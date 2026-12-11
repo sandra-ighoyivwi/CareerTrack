@@ -17,7 +17,8 @@ challenge using GitHub Copilot as a coding assistant.
 - Access application websites directly.
 - Automatically normalise website addresses.
 - Save opportunities using browser LocalStorage.
-- Responsive desktop and mobile interface.
+- Responsive desktop, tablet and mobile interface with opportunity notes and
+  pagination.
 - Install CareerTrack as a standalone app and use it offline after the first
   successful online visit.
 
@@ -45,8 +46,8 @@ No dependencies or backend installation are required.
 Visit the production site over HTTPS:
 [https://sandra-ighoyivwi.github.io/CareerTrack/](https://sandra-ighoyivwi.github.io/CareerTrack/).
 Use the **Install app** button to accept your browser's native install prompt
-when available. Otherwise, the button shows browser-specific installation
-guidance.
+when available. When the app is installed or an install prompt is unavailable,
+the header provides a **Your Opportunities** shortcut instead.
 
 - **iPhone or iPad:** Open the site in Safari, tap **Share**, choose **Add to
   Home Screen**, then confirm.
