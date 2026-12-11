@@ -1,4 +1,4 @@
-const CACHE_NAME = "careertrack-v3";
+const CACHE_NAME = "careertrack-v4";
 const APP_FILES = [
   "./",
   "./index.html",
