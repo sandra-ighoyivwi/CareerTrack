@@ -54,8 +54,6 @@
 
     <main class="container">
       <section class="dashboard" aria-labelledby="dashboard-heading">
-        <h2 id="dashboard-heading">Application dashboard</h2>
-
         <div class="summary-cards">
           <article class="summary-card summary-total">
             <span class="summary-icon" aria-hidden="true"
@@ -100,7 +98,10 @@
       </section>
 
       <section class="opportunity-form-section" aria-labelledby="form-heading">
-        <h2 id="form-heading">Add an opportunity</h2>
+        <h2 id="form-heading" class="section-heading section-heading-add section-heading-text">
+        
+          Add an opportunity</span>
+        </h2>
 
         <form id="opportunity-form">
           <div class="form-field title-field">
@@ -163,6 +164,20 @@
               id="save-button"
               class="button button-primary"
             >
+              <svg
+                class="section-heading-icon section-heading-icon-add"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="11" fill="var(--background)" />
+                <path
+                  d="M12 7v10M7 12h10"
+                  fill="none"
+                  stroke="#7047eb"
+                  stroke-linecap="round"
+                  stroke-width="2"
+                />
+              </svg>
               Save opportunity
             </button>
 
@@ -182,7 +197,20 @@
         class="opportunity-list-section"
         aria-labelledby="opportunities-heading"
       >
-        <h2 id="opportunities-heading">Your opportunities</h2>
+        <h2 id="opportunities-heading" class="section-heading">
+          <svg
+            class="section-heading-icon section-heading-icon-list"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M9 6h12M9 12h12M9 18h12" />
+            <circle cx="4" cy="6" r="1.25" />
+            <circle cx="4" cy="12" r="1.25" />
+            <circle cx="4" cy="18" r="1.25" />
+            s
+          </svg>
+          <span class="section-heading-text">Your Opportunities</span>
+        </h2>
 
         <div class="opportunity-controls">
           <div class="form-field">
