@@ -39,8 +39,15 @@ const closeInstallHelpButton = document.getElementById("close-install-help");
 const opportunitiesNavButton = document.getElementById(
   "opportunities-nav-button",
 );
+const updateAvailableDialog = document.getElementById("update-available");
+const updateNowButton = document.getElementById("update-now");
+const updateLaterButton = document.getElementById("update-later");
 
 let deferredInstallPrompt = null;
+let serviceWorkerRegistration = null;
+let updatePromptDeferred = false;
+let hadServiceWorkerController = false;
+let isReloadingForServiceWorkerUpdate = false;
 
 const opportunityTypes = [
   "Job",
@@ -846,11 +853,101 @@ nextPageButton.addEventListener("click", () => {
 updateInstallButtonVisibility();
 
 if ("serviceWorker" in navigator) {
+  hadServiceWorkerController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadServiceWorkerController) {
+      hadServiceWorkerController = true;
+      return;
+    }
+
+    if (!isReloadingForServiceWorkerUpdate) {
+      isReloadingForServiceWorkerUpdate = true;
+      window.location.reload();
+    }
+  });
+
+  function showAvailableUpdate(registration) {
+    if (
+      registration.waiting &&
+      navigator.serviceWorker.controller &&
+      !updatePromptDeferred &&
+      !updateAvailableDialog.open
+    ) {
+      updateAvailableDialog.showModal();
+    }
+  }
+
+  function checkForServiceWorkerUpdate() {
+    if (serviceWorkerRegistration) {
+      serviceWorkerRegistration
+        .update()
+        .then(() => showAvailableUpdate(serviceWorkerRegistration))
+        .catch((error) => {
+          console.error(
+            "CareerTrack could not check for service worker updates.",
+            error,
+          );
+        });
+    }
+  }
+
   navigator.serviceWorker
-    .register(new URL("service-worker.js", window.location.href))
+    .register(new URL("service-worker.js", window.location.href), {
+      updateViaCache: "none",
+    })
+    .then((registration) => {
+      serviceWorkerRegistration = registration;
+      registration.addEventListener("updatefound", () => {
+        const installingWorker = registration.installing;
+        if (!installingWorker) return;
+
+        installingWorker.addEventListener("statechange", () => {
+          if (installingWorker.state === "installed") {
+            showAvailableUpdate(registration);
+          }
+        });
+      });
+
+      showAvailableUpdate(registration);
+      checkForServiceWorkerUpdate();
+    })
     .catch((error) => {
-      console.error("CareerTrack could not register its service worker.", error);
+      console.error(
+        "CareerTrack could not register or check for service worker updates.",
+        error,
+      );
     });
+
+  updateNowButton.addEventListener("click", () => {
+    const waitingWorker =
+      serviceWorkerRegistration && serviceWorkerRegistration.waiting;
+
+    if (!waitingWorker) {
+      updateAvailableDialog.close();
+      checkForServiceWorkerUpdate();
+      return;
+    }
+
+    waitingWorker.postMessage({ type: "CAREERTRACK_ACTIVATE_UPDATE" });
+    updateAvailableDialog.close();
+  });
+
+  updateLaterButton.addEventListener("click", () => {
+    updatePromptDeferred = true;
+    updateAvailableDialog.close();
+  });
+
+  function resumeServiceWorkerUpdateChecks() {
+    if (document.visibilityState === "visible") {
+      if (serviceWorkerRegistration) {
+        showAvailableUpdate(serviceWorkerRegistration);
+      }
+      checkForServiceWorkerUpdate();
+    }
+  }
+
+  document.addEventListener("visibilitychange", resumeServiceWorkerUpdateChecks);
+  window.addEventListener("online", checkForServiceWorkerUpdate);
 }
 
 opportunityForm.addEventListener("submit", handleFormSubmit);

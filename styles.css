@@ -689,6 +689,12 @@ dialog::backdrop {
   margin: 0 0 20px;
   color: var(--muted);
 }
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
 #opportunities-heading {
   scroll-margin-top: 18px;
 }

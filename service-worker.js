@@ -1,4 +1,4 @@
-const CACHE_NAME = "careertrack-v2";
+const CACHE_NAME = "careertrack-v3";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -15,9 +15,23 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting()),
+      .then((cache) =>
+        cache.addAll(
+          APP_FILES.map(
+            (file) =>
+              new Request(new URL(file, self.registration.scope), {
+                cache: "reload",
+              }),
+          ),
+        ),
+      ),
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "CAREERTRACK_ACTIVATE_UPDATE") {
+    event.waitUntil(self.skipWaiting());
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -51,7 +65,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: "no-cache" })
       .then((response) => {
         if (response.ok) {
           const responseCopy = response.clone();
