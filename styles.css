@@ -76,7 +76,6 @@ button { color: inherit; }
   flex: 0 0 auto;
   grid-column: 2;
   grid-row: 1;
-  color: var(--purple);
   background: #fff;
   border-color: #ded7f8;
   white-space: nowrap;
@@ -151,6 +150,7 @@ h3 { margin: 0; }
 .button-primary:hover { background: var(--purple-dark); }
 .button-secondary { color: var(--text); background: #fff; border-color: var(--border); }
 .button-secondary:hover { background: #f8f7fc; border-color: #c9c4d9; }
+.button-secondary.install-button { color: var(--purple); }
 
 .opportunity-controls {
   display: grid;
