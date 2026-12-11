@@ -23,6 +23,14 @@ const totalOpportunities = document.getElementById("total-opportunities");
 const appliedOpportunities = document.getElementById("applied-opportunities");
 const pendingOpportunities = document.getElementById("pending-opportunities");
 const upcomingDeadlines = document.getElementById("upcoming-deadlines");
+const installButton = document.getElementById("install-button");
+const installHelp = document.getElementById("install-help");
+const installHelpInstructions = document.getElementById(
+  "install-help-instructions",
+);
+const closeInstallHelpButton = document.getElementById("close-install-help");
+
+let deferredInstallPrompt = null;
 
 const opportunityTypes = [
   "Job",
@@ -513,6 +521,71 @@ function updateDashboard() {
   appliedOpportunities.textContent = appliedCount;
   pendingOpportunities.textContent = pendingOpportunitiesList.length;
   upcomingDeadlines.textContent = upcomingDeadlineCount;
+}
+
+function isRunningStandalone() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function updateInstallButtonVisibility() {
+  installButton.hidden = isRunningStandalone();
+}
+
+function showInstallInstructions() {
+  const isAppleMobile =
+    /iPad|iPhone|iPod/.test(window.navigator.userAgent) ||
+    (window.navigator.platform === "MacIntel" &&
+      window.navigator.maxTouchPoints > 1);
+
+  installHelpInstructions.textContent = isAppleMobile
+    ? 'In Safari, tap the Share button, then choose "Add to Home Screen" and confirm.'
+    : 'Open your browser menu and choose "Install app" or "Add to Home screen". In Chrome or Edge, you can also use the install icon in the address bar.';
+
+  installHelp.showModal();
+}
+
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) {
+    showInstallInstructions();
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+});
+
+closeInstallHelpButton.addEventListener("click", () => {
+  installHelp.close();
+});
+
+installHelp.addEventListener("click", (event) => {
+  if (event.target === installHelp) {
+    installHelp.close();
+  }
+});
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  updateInstallButtonVisibility();
+});
+
+updateInstallButtonVisibility();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register(new URL("service-worker.js", window.location.href))
+    .catch((error) => {
+      console.error("CareerTrack could not register its service worker.", error);
+    });
 }
 
 opportunityForm.addEventListener("submit", handleFormSubmit);

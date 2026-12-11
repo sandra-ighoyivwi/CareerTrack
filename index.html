@@ -7,18 +7,33 @@
       name="description"
       content="Track your job, scholarship, internship, and fellowship applications."
     />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CareerTrack" />
     <title>CareerTrack — Application Tracker</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
     <script src="min.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <div class="container">
-        <h1 class="app-title">CareerTrack</h1>
-        <p class="app-description">
-          Keep track of your job, scholarship, internship, and fellowship
-          applications.
-        </p>
+      <div class="container site-header-content">
+        <div>
+          <h1 class="app-title">CareerTrack</h1>
+          <p class="app-description">
+            Keep track of your job, scholarship, internship, and fellowship
+            applications.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="install-button"
+          class="button button-secondary install-button"
+        >
+          Install app
+        </button>
       </div>
     </header>
 
@@ -196,5 +211,19 @@
         </div>
       </section>
     </main>
+
+    <dialog id="install-help" aria-labelledby="install-help-heading">
+      <div class="install-help-content">
+        <h2 id="install-help-heading">Install CareerTrack</h2>
+        <p id="install-help-instructions"></p>
+        <button
+          type="button"
+          id="close-install-help"
+          class="button button-secondary"
+        >
+          Got it
+        </button>
+      </div>
+    </dialog>
   </body>
 </html>

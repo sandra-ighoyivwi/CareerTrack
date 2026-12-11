@@ -18,6 +18,8 @@ challenge using GitHub Copilot as a coding assistant.
 - Automatically normalise website addresses.
 - Save opportunities using browser LocalStorage.
 - Responsive desktop and mobile interface.
+- Install CareerTrack as a standalone app and use it offline after the first
+  successful online visit.
 
 ## Technologies Used
 
@@ -32,9 +34,36 @@ challenge using GitHub Copilot as a coding assistant.
 
 1. Clone or download this repository.
 2. Open the project in Visual Studio Code.
-3. Open index.html in your browser or use Live Server.
+3. Use Live Server or another local web server to open the app. Service workers
+   require HTTPS or localhost, so opening `index.html` directly will not enable
+   installation or offline support.
 
 No dependencies or backend installation are required.
+
+## Install CareerTrack
+
+Visit the production site over HTTPS:
+[https://sandra-ighoyivwi.github.io/CareerTrack/](https://sandra-ighoyivwi.github.io/CareerTrack/).
+Use the **Install app** button to accept your browser's native install prompt
+when available. Otherwise, the button shows browser-specific installation
+guidance.
+
+- **iPhone or iPad:** Open the site in Safari, tap **Share**, choose **Add to
+  Home Screen**, then confirm.
+- **Android:** In a supported browser, use the install prompt or choose
+  **Install app** / **Add to Home screen** from the browser menu.
+- **Desktop:** In a supported browser, use the install prompt or the install
+  control in the address bar or browser menu.
+
+After the site has loaded successfully online and its service worker has
+installed, CareerTrack's app files are available offline. Open the installed
+app (or revisit it in the same browser) to view and manage saved opportunities.
+Opportunities remain in that browser's LocalStorage; installation and app
+updates do not clear them or sync them between devices.
+
+The service worker caches the application shell, not application data. To
+ensure future app updates are picked up, increment the cache version in
+`service-worker.js` when changing the cached app files.
 
 ## GitHub Copilot
 
@@ -52,4 +81,4 @@ Data is not automatically synchronised across devices.
 
 Sandra Ighoyivwi
 
-GitHub: https://github.com/iges214
+GitHub: https://github.com/sandra-ighoyivwi/CareerTrack.git
